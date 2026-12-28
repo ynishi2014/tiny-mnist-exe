@@ -2,6 +2,8 @@
 
 数字を1つ描くと、その場で読み取って答えを出します。重みも、計算も、画面の表示も、1つの小さなファイルに入っています。
 
+**すぐ試す（スマートフォンもOK）：https://ynishi2014.github.io/tiny-mnist-exe/tiny.html**
+
 ![0〜9を描いたところ](digits.png)
 
 紹介動画：https://www.youtube.com/shorts/_dDmVreJKEs （動画に映っているのは、重みの54バイトだけが違う版で、正解率は95.42%です）
@@ -22,7 +24,7 @@
 - **Windows:** `tiny.exe` を起動し、左側の黒い部分に**左ボタン**で大きく描きます。**右クリック**で消去、**Esc**で終了です。
 - **Linux:** 端末で `chmod +x tiny-linux && ./tiny-linux`。左ボタンで描き、右クリックで消し、何かキーを押すと終わります。
 - **Mac:** ターミナルで `perl tiny.pl`。操作はLinux版と同じです。
-- **スマートフォンなど:** `tiny.html` をブラウザで開き、指やマウスで描きます。
+- **スマートフォンなど:** [ブラウザ版](https://ynishi2014.github.io/tiny-mnist-exe/tiny.html)を開き、指やマウスで描きます。`tiny.html` をダウンロードすれば、オフラインでも動きます。
 
 確認した環境は、Windows 11、WSL2のUbuntu（tmux）、Chromium（スマートフォンはその画面サイズとタッチ操作の再現）です。**Macの実機と、スマートフォンの実機では確認していません。**
 
@@ -70,4 +72,4 @@ abf3cebf2436b0ae5a6a4e2e877ae34c7e73aa5af6ca0d4ae316192bebe341e9  tiny1k.exe
 プログラムと重みの探索は、Claude Opus 5.6（Claude Code）で作りました。
 
 ## In English
-Handwritten-digit readers of about one kilobyte, code and weights included: `tiny.exe` (Windows, 995 bytes, 94.62% on the MNIST test set), `tiny1k.exe` (Windows, 1024 bytes, 96.06%), `tiny-linux` (x86 Linux terminal with mouse, 967 bytes), `tiny.pl` (Mac or Linux terminal; not yet tried on a real Mac) and `tiny.html` (any browser). The method is Miles Cranmer's 154-byte NumPy classifier; these are new implementations with centring added, and the weight bytes were searched from random starts on the training images only, as they are and redrawn with thin lines (`search/`). Build with `bash build.sh` (GNU binutils), test with `python3 test.py`.
+Handwritten-digit readers of about one kilobyte, code and weights included: `tiny.exe` (Windows, 995 bytes, 94.62% on the MNIST test set), `tiny1k.exe` (Windows, 1024 bytes, 96.06%), `tiny-linux` (x86 Linux terminal with mouse, 967 bytes), `tiny.pl` (Mac or Linux terminal; not yet tried on a real Mac) and `tiny.html` (any browser, [try it](https://ynishi2014.github.io/tiny-mnist-exe/tiny.html)). The method is Miles Cranmer's 154-byte NumPy classifier; these are new implementations with centring added, and the weight bytes were searched from random starts on the training images only, as they are and redrawn with thin lines (`search/`). Build with `bash build.sh` (GNU binutils), test with `python3 test.py`.
