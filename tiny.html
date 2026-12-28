@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=width=device-width><title>tiny.html</title><style>canvas{width:min(90vw,70vh);background:#000;image-rendering:pixelated;touch-action:none}b{font:20vh a}</style><canvas id=c width=20 height=20></canvas><b id=o></b><p><button onclick=R()>Clear</button><script>
+W=atob("IdMfjbCzu7WhWXlXcZ3zv1+QGuamd90MU0dlqolLvpbepoTInFhVRh+7QX2IjeMekWK7hDvXarJqnSPph8pH5TvYQbkqq/fJB9DGZ7l28OsJcsY=");g=c.getContext`2d`;g.fillStyle="#fff"
+f=Math.floor;R=_=>{X=Array(1200).fill(0);g.clearRect(0,0,20,20);o.innerText=""}
+H=(i,s)=>s*(X[i+1]-X[i-1])+X[i+32]-X[i-32]
+K=_=>{S=Array(10).fill(m=q=r=0);X.map((p,i)=>{m+=p;q+=p*(i>>5);r+=p*(i&31)});q=f(8*q/m)-112;r=f(8*r/m)-112
+for(k in W){a=k%3;j=k/3|0;s=j%2?-1:1;j>>=1;t=0;X.map((p,i)=>{if(p)[-2*H(i,-s)*(s+1),H(i+32,s)-H(i-32,s),H(i+1,s)-H(i-1,s)].map((h,n)=>t+=p*h*Math.cos((27*(j%3)*(8*(i>>5)-q)+14*(j/3|0)*(8*(i&31)-r)+2016*a*n)*Math.PI/3024))})
+S=S.map((v,d)=>v+t*Number(BigInt.asIntN(64,BigInt(W.charCodeAt(k))**BigInt(d+11))))}return S.indexOf(Math.min(...S))}
+c.onpointerdown=c.onpointermove=e=>{x=e.offsetX*20/c.clientWidth;y=e.offsetY*20/c.clientHeight;if(e.type[7]=="d")u=x,v=y
+if(e.buttons){for(z=0;z<=1;z+=.1){A=f(u+(x-u)*z);B=f(v+(y-v)*z);if(A>=0&&B>=0&&A<20&&B<20){g.fillRect(A,B,2,2);for(n of[0,1,32,33])X[B*32+A+231+n]=255}}u=x;v=y;o.innerText=K()}};R()
+</script>
